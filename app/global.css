@@ -1,10 +1,14 @@
 @import 'tailwindcss';
 
+
 ::selection {
   background-color: #47a3f3;
   color: #fefefe;
 }
 
+/* --------------------------------------------
+   Variables varias + fallback (no necesarias para Tailwind)
+---------------------------------------------*/
 :root {
   --sh-class: #2d5e9d;
   --sh-identifier: #354150;
@@ -15,6 +19,18 @@
   --sh-jsxliterals: #6266d1;
   --sh-property: #e25a1c;
   --sh-entity: #e25a1c;
+
+  /* opcional: var CSS si la quieres usar fuera de Tailwind */
+  --color-primary: #157aff;
+}
+
+/* --------------------------------------------
+   Tailwind v4: token de color primary
+   (esto habilita bg-primary, text-primary, etc.)
+---------------------------------------------*/
+@theme {
+  --color-primary: #157aff;
+  /* light mode */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,19 +39,31 @@
     --sh-identifier: white;
     --sh-keyword: #f47067;
     --sh-string: #0fa295;
+    --color-primary: #3c90ff;
+    /* opcional, fuera de Tailwind */
   }
+
   html {
     color-scheme: dark;
   }
+
+  /* override del token Tailwind para dark */
+  @theme {
+    --color-primary: #3c90ff;
+  }
 }
+
+ 
 
 html {
   min-width: 360px;
 }
 
+/* --------------------------------------------
+   Estilos de .prose
+---------------------------------------------*/
 .prose .anchor {
   @apply absolute invisible no-underline;
-
   margin-left: -1em;
   padding-right: 0.5em;
   width: 80%;
@@ -56,7 +84,7 @@ html {
   content: '#';
 }
 
-.prose *:hover > .anchor {
+.prose *:hover>.anchor {
   @apply visible;
 }
 
@@ -115,7 +143,7 @@ html {
   @apply list-decimal pl-6;
 }
 
-.prose > :first-child {
+.prose> :first-child {
   /* Override removing top margin, causing layout shift */
   margin-top: 1.25em !important;
   margin-bottom: 1.25em !important;
@@ -126,8 +154,10 @@ pre::-webkit-scrollbar {
 }
 
 pre {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 /* Remove Safari input shadow on mobile */
@@ -147,4 +177,30 @@ table {
 
 .title {
   text-wrap: balance;
+}
+
+/* --------------------------------------------
+   Marquee del carrusel
+---------------------------------------------*/
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Utilidades para la animación */
+@layer utilities {
+  .marquee {
+    animation: marquee 30s linear infinite;
+    will-change: transform;
+  }
+
+  /* Pausa al hover (opcional) */
+  .marquee-paused:hover {
+    animation-play-state: paused;
+  }
 }
